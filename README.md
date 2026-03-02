@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FiggyFun Core Skeleton
 
-## Getting Started
+Minimal UI, full-stack technical foundation for a premium e-commerce flow using Next.js App Router.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS (minimal)
+- Prisma ORM
+- PostgreSQL
+- NextAuth (Credentials + optional Google provider)
+- Zod validation
+- Local upload storage in `public/uploads`
+
+## Features Included
+
+- Product catalog (`/products`, `/products/[slug]`)
+- Create-your-figure flow (`/create`)
+- Cart + checkout (`/cart`, `/checkout`)
+- Orders and order status lifecycle
+- Account order pages (`/account/orders`, `/account/orders/[id]`)
+- Admin dashboard and management
+  - `/admin`
+  - `/admin/products`
+  - `/admin/orders`
+  - `/admin/orders/[id]`
+  - `/admin/preview-queue`
+- API route handlers for auth, products, cart, checkout, orders, uploads, preview queue
+
+## Prisma Models
+
+Implemented in `prisma/schema.prisma`:
+
+- `User`
+- `Product`
+- `ProductImage`
+- `ProductOption`
+- `Cart`
+- `CartItem`
+- `Order`
+- `OrderItem`
+- `Upload`
+- `Preview`
+- `Address`
+
+Enums include:
+
+- `Role`
+- `ProductOptionType`
+- `OrderStatus`
+- `UploadKind`
+- `PreviewStatus`
+
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Copy env file:
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+3. Start PostgreSQL locally and ensure `DATABASE_URL` is correct in `.env`.
+
+4. Generate Prisma client:
+
+```bash
+npm run prisma:generate
+```
+
+5. Run migration:
+
+```bash
+npm run prisma:migrate -- --name init
+```
+
+6. Seed sample data (admin + products/options):
+
+```bash
+npm run prisma:seed
+```
+
+7. Run dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Seeded Admin Account
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Email: `admin@figgyfun.local`
+- Password: `Admin123!`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Important API Endpoints
 
-## Learn More
+- `POST /api/auth/register`
+- `GET,POST /api/products`
+- `GET,PATCH,DELETE /api/products/[slug]`
+- `GET /api/cart`
+- `POST /api/cart/items`
+- `PATCH,DELETE /api/cart/items/[id]`
+- `POST /api/checkout`
+- `GET /api/orders`
+- `GET,PATCH /api/orders/[id]`
+- `POST /api/uploads`
+- `GET /api/admin/preview-queue`
+- `POST,PATCH /api/admin/preview/[orderId]`
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Upload validation supports `image/jpeg`, `image/png`, `image/webp`.
+- Upload size limit is controlled by `UPLOAD_MAX_BYTES`.
+- `/account/*` and `/admin/*` use server-side auth/role checks.
+- Payment is a placeholder in checkout response.

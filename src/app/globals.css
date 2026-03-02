@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary: #7a5dfe;
+  --color-secondary: #ffd84d;
+  --color-accent-yellow: #ffd84d;
+  --color-accent-cyan: #00d2d3;
+  --color-accent-pink: #ff7eb6;
+  --color-accent-turquoise: #38e0c4;
+  --color-background-light: #f6f5f8;
+  --color-background-dark: #130f23;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+:root { color-scheme: light; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #f6f5f8;
+  color: #0f172a;
+  font-family: var(--font-display), ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+  line-height: 1.4;
+}
+
+a {
+  color: inherit;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #7a5dfe44;
+  border-radius: 10px;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.soft-gradient {
+  background: linear-gradient(135deg, #fdfcfb 0%, #e2d1ff 100%);
+}
+
+.custom-gradient-orders {
+  background: linear-gradient(135deg, rgba(122, 93, 254, 0.1) 0%, rgba(122, 93, 254, 0.05) 100%);
+}
+
+.custom-gradient-revenue {
+  background: linear-gradient(135deg, rgba(7, 136, 67, 0.1) 0%, rgba(7, 136, 67, 0.05) 100%);
+}
+
+.custom-gradient-pending {
+  background: linear-gradient(135deg, rgba(231, 64, 8, 0.1) 0%, rgba(231, 64, 8, 0.05) 100%);
 }
